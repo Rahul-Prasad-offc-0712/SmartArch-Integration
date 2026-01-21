@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Organization Preview</title>
+</head>
+<body style="font-family:Arial; margin:30px;">
+
+<h2>🏢 Organization Preview</h2>
+
+<p><b>Name:</b> {{ org.name }}</p>
+<p><b>Type:</b> {{ org.type }}</p>
+<p><b>Description:</b> {{ org.description }}</p>
+<p><b>Contact:</b> {{ org.contact }}</p>
+<p><b>Employees:</b> {{ org.employees }}</p>
+
+<hr>
+
+<button onclick="createOrg()" style="padding:12px 20px; font-size:16px;">
+✅ Create Organization
+</button>
+
+<pre id="result" style="margin-top:20px;"></pre>
+
+<script>
+function createOrg(){
+    fetch("/create_organization", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            name: "{{ org.name }}",
+            type: "{{ org.type }}",
+            description: "{{ org.description }}",
+            contact: "{{ org.contact }}",
+            employees: "{{ org.employees }}",
+            email: "{{ org.email }}",
+            password: "{{ org.password }}"
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText =
+            JSON.stringify(data, null, 2);
+    });
+}
+</script>
+
+</body>
+</html>

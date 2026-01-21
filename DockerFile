@@ -1,0 +1,24 @@
+# Use the official Python slim image for a smaller footprint
+FROM python:3.11-slim
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy only requirements first to leverage Docker caching
+COPY requirements.txt .
+
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the rest of your application code (including your .py file and /templates folder)
+COPY . .
+
+# Flask usually runs on port 5000 by default
+EXPOSE 5000
+
+# Set environment variable to make Flask accessible outside the container
+ENV FLASK_APP=app.py
+ENV FLASK_RUN_HOST=0.0.0.0
+
+# Run the application using the Flask development server (or Gunicorn for production)
+CMD ["flask", "run", "--port", "5000"]

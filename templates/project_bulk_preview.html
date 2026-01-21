@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Project Preview</title>
+</head>
+<body style="font-family:Arial;padding:30px;">
+
+<h2>📦 Create Projects in SmartArch</h2>
+
+<label>Admin Email</label><br>
+<input id="admin_email"><br><br>
+
+<label>Admin Password</label><br>
+<input type="password" id="admin_password"><br><br>
+
+<h3>Selected Project</h3>
+
+<ul>
+  <li><b>Name:</b> {{ project.name }}</li>
+  <li><b>Status:</b> {{ project.status }}</li>
+  <li><b>Description:</b> {{ project.description }}</li>
+</ul>
+
+<button onclick="createProject()">🚀 Create Project</button>
+
+<pre id="result"></pre>
+
+<script>
+function createProject(){
+  fetch("/create_multiple_projects",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      admin_email:document.getElementById("admin_email").value,
+      admin_password:document.getElementById("admin_password").value,
+      projects:[{{ project | tojson }}]
+    })
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    document.getElementById("result").innerText=
+      JSON.stringify(d,null,2)
+  })
+}
+</script>
+
+</body>
+</html>

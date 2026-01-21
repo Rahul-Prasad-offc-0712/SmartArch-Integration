@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bulk Employee Preview</title>
+</head>
+<body style="font-family:Arial; margin:30px;">
+
+<h2>👥 Bulk Employee Creation</h2>
+
+<h3>🔐 SmartArch Admin Login</h3>
+
+<input type="email" id="admin_email" placeholder="Admin Email" style="width:300px;"><br><br>
+<input type="password" id="admin_password" placeholder="Admin Password" style="width:300px;"><br><br>
+
+<hr>
+
+<h3>Select Employees</h3>
+
+{% for emp in employees %}
+    <input type="checkbox" class="emp"
+        data-name="{{ emp.name }}"
+        data-email="{{ emp.email }}"
+        data-role="{{ emp.role }}">
+    {{ emp.name }} ({{ emp.email }})<br>
+{% endfor %}
+
+<br>
+
+<button onclick="createEmployees()" style="padding:10px 25px; background:#4CAF50; color:white;">
+    ✅ Create Employees
+</button>
+
+<pre id="result" style="margin-top:20px;"></pre>
+
+<script>
+function createEmployees(){
+
+    let adminEmail = document.getElementById("admin_email").value;
+    let adminPassword = document.getElementById("admin_password").value;
+
+    if(!adminEmail || !adminPassword){
+        alert("Admin credentials required");
+        return;
+    }
+
+    let selected = [];
+    let checkboxes = document.getElementsByClassName("emp");
+
+    for(let cb of checkboxes){
+        if(cb.checked){
+            selected.push({
+                name: cb.dataset.name,
+                email: cb.dataset.email,
+                role: cb.dataset.role
+            });
+        }
+    }
+
+    if(selected.length === 0){
+        alert("Select at least one employee");
+        return;
+    }
+
+    fetch("/create_multiple_employees", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            admin_email: adminEmail,
+            admin_password: adminPassword,
+            employees: selected
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText =
+            JSON.stringify(data, null, 2);
+    });
+}
+</script>
+
+</body>
+</html>
