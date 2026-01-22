@@ -21,8 +21,8 @@ ODOO_PROJECT_MODEL = "x_projects"
 # ==================================================
 # 🔐 SMARTARCH CONFIG
 # ==================================================
-SMARTARCH_BASE = "http://localhost:8001"
-# SMARTARCH_BASE = "https://test-api-smarteditor.stratvals.com"
+# SMARTARCH_BASE = "http://localhost:8001"
+SMARTARCH_BASE = "https://test-api-smarteditor.stratvals.com"
 SMARTARCH_LOGIN_URL = SMARTARCH_BASE + "/api/auth/login"
 SMARTARCH_INVITE_URL = SMARTARCH_BASE + "/api/user/invite?changePasswordRequired=true"
 REGISTER_URL = SMARTARCH_BASE + "/api/auth/register"
