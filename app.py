@@ -10,10 +10,10 @@ app = Flask(__name__)
 # ==================================================
 # 🔐 ODOO CONFIG
 # ==================================================
-ODOO_URL = "https://intranet-stratvals-stg-01162926-27570034.dev.odoo.com"
-ODOO_DB = "intranet-stratvals-stg-01162926-27570034"
+ODOO_URL = "https://intranet-stratvals-stg-01162926-28563801.dev.odoo.com/"
+ODOO_DB = "intranet-stratvals-stg-01162926-28563801"
 ODOO_USERNAME = "rahul.prasad@stratvals.com"
-ODOO_PASSWORD = "adb1749159380aeb2c44ffb141f7f6351a90dbdc"
+ODOO_PASSWORD = "76b13946ecbbfed23838bfef455b579201c49933"
 
 ODOO_EMPLOYEE_MODEL = "x_employee"
 ODOO_PROJECT_MODEL = "x_projects"
@@ -715,5 +715,6 @@ def create_organization():
 # ==================================================
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
+
 
 
