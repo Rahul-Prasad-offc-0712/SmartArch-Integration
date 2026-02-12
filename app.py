@@ -10,10 +10,10 @@ app = Flask(__name__)
 # ==================================================
 # 🔐 ODOO CONFIG
 # ==================================================
-ODOO_URL = "https://intranet-stratvals-stg-01162926-27570034.dev.odoo.com"
-ODOO_DB = "intranet-stratvals-stg-01162926-27570034"
+ODOO_URL = "https://intranet-stratvals-stg-01162926-28563801.dev.odoo.com/"
+ODOO_DB = "intranet-stratvals-stg-01162926-28563801"
 ODOO_USERNAME = "rahul.prasad@stratvals.com"
-ODOO_PASSWORD = "adb1749159380aeb2c44ffb141f7f6351a90dbdc"
+ODOO_PASSWORD = "76b13946ecbbfed23838bfef455b579201c49933"
 
 ODOO_EMPLOYEE_MODEL = "x_employee"
 ODOO_PROJECT_MODEL = "x_projects"
@@ -21,8 +21,8 @@ ODOO_PROJECT_MODEL = "x_projects"
 # ==================================================
 # 🔐 SMARTARCH CONFIG
 # ==================================================
-# SMARTARCH_BASE = "http://localhost:8001"
-SMARTARCH_BASE = "https://test-api-smarteditor.stratvals.com"
+SMARTARCH_BASE = "http://localhost:8001"
+# SMARTARCH_BASE = "https://test-api-smarteditor.stratvals.com"
 SMARTARCH_LOGIN_URL = SMARTARCH_BASE + "/api/auth/login"
 SMARTARCH_INVITE_URL = SMARTARCH_BASE + "/api/user/invite?changePasswordRequired=true"
 REGISTER_URL = SMARTARCH_BASE + "/api/auth/register"
@@ -654,7 +654,7 @@ def create_organization():
         "confirmPassword": password,
         "name": data["name"]
     }
-
+    print(register_payload)
     try:
         requests.post(REGISTER_URL, json=register_payload, timeout=15)
     except:
